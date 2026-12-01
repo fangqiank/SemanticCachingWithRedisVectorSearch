@@ -1,0 +1,12 @@
+# 构建产物
+**/bin/
+**/obj/
+*.user
+.vs/
+
+# 本地密钥（真实 API key 放这里，不进仓库）
+appsettings.Development.json
+.env*
+
+# 本地会话文件
+CLAUDE.md

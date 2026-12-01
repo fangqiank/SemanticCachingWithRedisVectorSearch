@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="840" viewBox="0 0 1560 840" font-family="Arial, 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="orangeG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="blueG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="purpleG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="greenG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+    <linearGradient id="tealG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2dd4bf"/><stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <marker id="arrBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrPurple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrSky" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrOrange" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#ea580c"/>
+    </marker>
+    <style>
+      .flow-line-blue { stroke-dasharray: 8, 4; animation: dfb 0.5s linear infinite; }
+      @keyframes dfb { to { stroke-dashoffset: -12; } }
+      .flow-line-green { stroke-dasharray: 8, 4; animation: dfg 0.5s linear infinite; }
+      @keyframes dfg { to { stroke-dashoffset: -12; } }
+      .flow-line-purple { stroke-dasharray: 8, 4; animation: dfp 0.5s linear infinite; }
+      @keyframes dfp { to { stroke-dashoffset: -12; } }
+      .flow-line-sky { stroke-dasharray: 8, 4; animation: dfs 0.5s linear infinite; }
+      @keyframes dfs { to { stroke-dashoffset: -12; } }
+      .flow-line-orange { stroke-dasharray: 8, 4; animation: dfo 0.5s linear infinite; }
+      @keyframes dfo { to { stroke-dashoffset: -12; } }
+      .lbl { font-size: 13px; fill: #334155; }
+      .sub { font-size: 12px; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect width="1560" height="840" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <text x="780" y="44" text-anchor="middle" font-size="26" font-weight="bold" fill="#0f172a">AI 应答四级成本控制链 · Semantic Caching with Redis Vector Search</text>
+  <text x="780" y="70" text-anchor="middle" font-size="14" fill="#64748b">Exact Cache → Semantic Cache + Yes/No Check → LLM Fallback (.NET 10 · DeepSeek · SiliconFlow bge-m3 · Redis Stack)</text>
+
+  <!-- 用户 -->
+  <g transform="translate(40, 260)">
+    <rect x="0" y="0" width="220" height="130" rx="12" fill="#f1f5f9" stroke="#0ea5e9" stroke-width="2"/>
+    <rect x="0" y="0" width="220" height="35" rx="12" fill="url(#skyG)"/>
+    <text x="110" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">用户 / Client</text>
+    <text x="110" y="65" text-anchor="middle" class="sub">POST /chat</text>
+    <text x="110" y="88" text-anchor="middle" class="sub">{ question, tenantId,</text>
+    <text x="110" y="106" text-anchor="middle" class="sub">revision, configHash }</text>
+  </g>
+
+  <!-- ChatService 降级链 -->
+  <g transform="translate(340, 190)">
+    <rect x="0" y="0" width="320" height="330" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <rect x="0" y="0" width="320" height="35" rx="12" fill="url(#orangeG)"/>
+    <text x="160" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">ChatService 降级链 / Fallback Chain</text>
+    <circle cx="34" cy="72" r="14" fill="#16a34a"/>
+    <text x="34" y="77" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">1</text>
+    <text x="58" y="77" class="lbl" font-weight="bold">精确缓存 Exact Cache</text>
+    <text x="58" y="96" class="sub">SHA256(question) 哈希 key · 0 token</text>
+    <circle cx="34" cy="150" r="14" fill="#2563eb"/>
+    <text x="34" y="155" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">2</text>
+    <text x="58" y="150" class="lbl" font-weight="bold">语义缓存 Semantic Cache</text>
+    <text x="58" y="169" class="sub">KNN(1) 余弦距离 ≤ 0.25 · 0 chat token</text>
+    <text x="58" y="188" class="sub" fill="#7c3aed">+ DeepSeek Yes/No 同问题校验</text>
+    <circle cx="34" cy="228" r="14" fill="#7c3aed"/>
+    <text x="34" y="233" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">3</text>
+    <text x="58" y="228" class="lbl" font-weight="bold">LLM 兜底 Fallback</text>
+    <text x="58" y="247" class="sub">tool calling: get_support_policy</text>
+    <text x="58" y="266" class="sub">~820 tokens · 可复用则回写缓存</text>
+    <text x="160" y="310" text-anchor="middle" class="sub" fill="#ea580c">任一层返回即止，失败静默降级</text>
+  </g>
+
+  <!-- Redis Stack -->
+  <g transform="translate(760, 110)">
+    <rect x="0" y="0" width="320" height="210" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <rect x="0" y="0" width="320" height="35" rx="12" fill="url(#blueG)"/>
+    <text x="160" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">Redis Stack（RediSearch）</text>
+    <text x="24" y="66" class="lbl" font-weight="bold">索引 idx:answers（HASH, prefix answer:）</text>
+    <text x="24" y="94" class="sub">字段：question / answer / vector</text>
+    <text x="24" y="114" class="sub">过滤：tenant(TAG) · revision(NUMERIC) · config(TAG)</text>
+    <text x="24" y="134" class="sub">VECTOR FLAT · FLOAT32 · DIM 1024 · COSINE</text>
+    <text x="24" y="168" class="lbl" font-weight="bold">多租户 pre-filter → KNN(1)</text>
+    <text x="24" y="190" class="sub">TTL 7 天自然淘汰 · revision 变更即失效</text>
+  </g>
+
+  <!-- SiliconFlow Embedding -->
+  <g transform="translate(1180, 110)">
+    <rect x="0" y="0" width="320" height="150" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <rect x="0" y="0" width="320" height="35" rx="12" fill="url(#greenG)"/>
+    <text x="160" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">SiliconFlow Embedding</text>
+    <text x="24" y="68" class="lbl" font-weight="bold">BAAI/bge-m3（1024 维）</text>
+    <text x="24" y="94" class="sub">问题向量化 → KNN 检索</text>
+    <text x="24" y="116" class="sub">答案回写时同样向量化</text>
+    <text x="160" y="140" text-anchor="middle" class="sub" fill="#16a34a">免费额度</text>
+  </g>
+
+  <!-- DeepSeek -->
+  <g transform="translate(760, 400)">
+    <rect x="0" y="0" width="320" height="230" rx="12" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+    <rect x="0" y="0" width="320" height="35" rx="12" fill="url(#purpleG)"/>
+    <text x="160" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">DeepSeek API（deepseek-chat）</text>
+    <text x="24" y="68" class="lbl" font-weight="bold">Yes/No 同问题校验器</text>
+    <text x="24" y="90" class="sub">“两个问题能否用同一答案满足？” ~90 tokens</text>
+    <text x="24" y="128" class="lbl" font-weight="bold">SupportAgent 兜底</text>
+    <text x="24" y="150" class="sub">Temperature 0 · tool calling 自动执行</text>
+    <text x="24" y="172" class="sub">拒答（“无法回答”）则不缓存</text>
+    <text x="160" y="210" text-anchor="middle" class="sub" fill="#7c3aed">OpenAI 兼容端点 · M.E.AI IChatClient</text>
+  </g>
+
+  <!-- 租户策略 -->
+  <g transform="translate(1180, 430)">
+    <rect x="0" y="0" width="320" height="170" rx="12" fill="#f0fdf4" stroke="#0d9488" stroke-width="2"/>
+    <rect x="0" y="0" width="320" height="35" rx="12" fill="url(#tealG)"/>
+    <text x="160" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">租户策略 / TenantPolicyStore</text>
+    <text x="24" y="68" class="sub">acme：导出 10,000 行 · 日志 30 天 · key 90 天</text>
+    <text x="24" y="92" class="sub">globex：导出 5,000 行 · 日志 90 天 · key 180 天</text>
+    <text x="24" y="120" class="sub">模型不直连数据库，只能经工具取数</text>
+    <text x="160" y="150" text-anchor="middle" class="sub" fill="#0d9488">demo 用内存实现</text>
+  </g>
+
+  <!-- 流线：用户 → ChatService -->
+  <path d="M 260 325 L 332 325" stroke="#e0f2fe" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M 260 325 L 332 325" class="flow-line-sky" stroke="#0284c7" stroke-width="3" fill="none" marker-end="url(#arrSky)" stroke-linecap="round"/>
+
+  <!-- 流线：ChatService → Redis（①②） -->
+  <path d="M 660 270 L 752 220" stroke="#dbeafe" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M 660 270 L 752 220" class="flow-line-blue" stroke="#2563eb" stroke-width="3" fill="none" marker-end="url(#arrBlue)" stroke-linecap="round"/>
+  <text x="700" y="212" class="lbl" fill="#2563eb" font-weight="bold">① 精确 GET / ② KNN 检索</text>
+
+  <!-- 流线：Redis → Embedding -->
+  <path d="M 1080 175 L 1172 175" stroke="#dcfce7" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M 1080 175 L 1172 175" class="flow-line-green" stroke="#16a34a" stroke-width="3" fill="none" marker-end="url(#arrGreen)" stroke-linecap="round"/>
+  <text x="1126" y="165" text-anchor="middle" class="sub" fill="#16a34a">向量查询</text>
+
+  <!-- 流线：ChatService → DeepSeek（③） -->
+  <path d="M 660 400 L 752 460" stroke="#f3e8ff" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M 660 400 L 752 460" class="flow-line-purple" stroke="#7c3aed" stroke-width="3" fill="none" marker-end="url(#arrPurple)" stroke-linecap="round"/>
+  <text x="676" y="452" class="lbl" fill="#7c3aed" font-weight="bold">③ 兜底 + Yes/No 校验</text>
+
+  <!-- 流线：DeepSeek → 租户策略 -->
+  <path d="M 1080 490 L 1172 500" stroke="#f3e8ff" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M 1080 490 L 1172 500" class="flow-line-purple" stroke="#7c3aed" stroke-width="3" fill="none" marker-end="url(#arrPurple)" stroke-linecap="round"/>
+  <text x="1126" y="480" text-anchor="middle" class="sub" fill="#7c3aed">get_support_policy</text>
+
+  <!-- 回写：DeepSeek → Redis -->
+  <path d="M 920 400 C 920 370 920 345 920 328" stroke="#dcfce7" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M 920 400 C 920 370 920 345 920 328" class="flow-line-green" stroke="#16a34a" stroke-width="3" fill="none" marker-end="url(#arrGreen)" stroke-linecap="round"/>
+  <text x="932" y="368" class="sub" fill="#16a34a">答案回写 + TTL 7 天</text>
+
+  <!-- 流程说明 -->
+  <g transform="translate(40, 560)">
+    <rect x="0" y="0" width="700" height="240" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="24" y="36" font-size="15" font-weight="bold" fill="#0f172a">处理流程 / Process</text>
+    <text x="24" y="70" class="sub">1. 请求进入 ChatService，按 ①→②→③ 依次尝试获取答案，命中即返回</text>
+    <text x="24" y="96" class="sub">2. ① 问题 SHA256 与 tenant+revision+config 组成 Redis key，命中零成本返回</text>
+    <text x="24" y="122" class="sub">3. ② 问题经 bge-m3 向量化，多租户 pre-filter 后 KNN(1)，距离 ≤ 0.25 为候选</text>
+    <text x="24" y="148" class="sub">&#160;&#160;&#160;&#160;候选须经 DeepSeek Yes/No 校验（防 rows/columns 语义相近误命中）才可返回</text>
+    <text x="24" y="174" class="sub">4. ③ 全部未命中则调用 DeepSeek + 工具取租户策略作答；可复用的答案回写缓存</text>
+    <text x="24" y="204" class="sub" fill="#b91c1c">实测：冷启动 ~820 tokens → exact / semantic 命中 0 chat token</text>
+  </g>
+
+  <!-- 图例 -->
+  <g transform="translate(790, 560)">
+    <rect x="0" y="0" width="710" height="240" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="24" y="36" font-size="15" font-weight="bold" fill="#0f172a">图例 / Legend</text>
+    <line x1="24" y1="66" x2="84" y2="66" class="flow-line-sky" stroke="#0284c7" stroke-width="3"/>
+    <text x="96" y="71" class="sub">用户请求</text>
+    <line x1="24" y1="96" x2="84" y2="96" class="flow-line-blue" stroke="#2563eb" stroke-width="3"/>
+    <text x="96" y="101" class="sub">缓存读取（exact / KNN）</text>
+    <line x1="24" y1="126" x2="84" y2="126" class="flow-line-green" stroke="#16a34a" stroke-width="3"/>
+    <text x="96" y="131" class="sub">向量化 / 缓存回写</text>
+    <line x1="24" y1="156" x2="84" y2="156" class="flow-line-purple" stroke="#7c3aed" stroke-width="3"/>
+    <text x="96" y="161" class="sub">LLM 调用 / 工具调用</text>
+    <text x="24" y="200" class="sub" fill="#94a3b8">动画为 CSS 描边流动，GitHub 上静态渲染；</text>
+    <text x="24" y="222" class="sub" fill="#94a3b8">在浏览器打开本 .svg 可见动画效果。</text>
+  </g>
+</svg>
